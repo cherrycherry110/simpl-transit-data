@@ -1,0 +1,29 @@
+{
+    "_comment": "The offline timetable packs of SIMPL OS's Transit app (#111): one pack per city region. bbox is [south, west, north, east] in degrees; a ride is kept when both its stops lie inside. Berlin first, then the other German cities. tools/transit_pack.py reads this file; docs/transit-pack.md explains it.",
+    "regions": [
+        {"id": "berlin", "name": "Berlin-Brandenburg", "bbox": [51.35, 11.26, 53.56, 14.77]},
+        {"id": "hamburg", "name": "Hamburg", "bbox": [53.15, 9.00, 53.95, 10.75]},
+        {"id": "munich", "name": "München", "bbox": [47.75, 11.05, 48.50, 12.15]},
+        {"id": "cologne-bonn", "name": "Köln/Bonn", "bbox": [50.45, 6.55, 51.15, 7.65]},
+        {"id": "rhine-ruhr", "name": "Rhein-Ruhr", "bbox": [51.05, 6.40, 51.75, 7.80]},
+        {"id": "frankfurt", "name": "Frankfurt/Rhein-Main", "bbox": [49.75, 8.20, 50.45, 9.25]},
+        {"id": "stuttgart", "name": "Stuttgart", "bbox": [48.55, 8.75, 49.05, 9.65]},
+        {"id": "nuremberg", "name": "Nürnberg", "bbox": [49.20, 10.70, 49.75, 11.40]},
+        {"id": "leipzig-halle", "name": "Leipzig/Halle", "bbox": [51.10, 11.70, 51.65, 12.75]},
+        {"id": "dresden", "name": "Dresden", "bbox": [50.80, 13.35, 51.30, 14.10]},
+        {"id": "hanover", "name": "Hannover", "bbox": [52.15, 9.45, 52.60, 10.10]},
+        {"id": "bremen", "name": "Bremen", "bbox": [52.85, 8.45, 53.30, 9.10]},
+        {"id": "karlsruhe", "name": "Karlsruhe", "bbox": [48.75, 8.15, 49.20, 8.75]},
+        {"id": "rhine-neckar", "name": "Mannheim/Rhein-Neckar", "bbox": [49.20, 8.25, 49.65, 8.95]},
+        {"id": "muenster", "name": "Münster", "bbox": [51.80, 7.35, 52.15, 7.90]},
+        {"id": "kiel", "name": "Kiel", "bbox": [54.15, 9.90, 54.50, 10.35]},
+        {"id": "rostock", "name": "Rostock", "bbox": [53.95, 11.85, 54.25, 12.35]},
+        {"id": "freiburg", "name": "Freiburg", "bbox": [47.85, 7.60, 48.15, 8.10]},
+        {"id": "augsburg", "name": "Augsburg", "bbox": [48.20, 10.70, 48.55, 11.10]},
+        {"id": "erfurt", "name": "Erfurt", "bbox": [50.85, 10.80, 51.10, 11.20]},
+        {"id": "magdeburg", "name": "Magdeburg", "bbox": [51.95, 11.40, 52.30, 11.90]},
+        {"id": "saarbruecken", "name": "Saarbrücken", "bbox": [49.10, 6.75, 49.45, 7.25]},
+        {"id": "aachen", "name": "Aachen", "bbox": [50.65, 5.95, 50.95, 6.40]},
+        {"id": "bielefeld", "name": "Bielefeld", "bbox": [51.85, 8.30, 52.15, 8.75]}
+    ]
+}

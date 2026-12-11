@@ -1,0 +1,14 @@
+Timetable packs (the files of this repository's releases)
+
+The packs are an adapted form of "Deutschlandweite Sollfahrplandaten (GTFS)"
+by DELFI e.V. (https://www.delfi.de), published at https://www.opendata-oepnv.de
+and licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+
+Changes made: the feed is cut into city regions and a number of days;
+long-distance trains, coaches and taxis are left out; platforms are merged into
+stations; trips running the same way are merged; footpaths and change times are
+derived; the result is stored in the SIMPL OS pack format.
+
+The packs are published under the same licence, CC BY 4.0. Attribution:
+"Timetable data: DELFI e.V., CC BY 4.0".

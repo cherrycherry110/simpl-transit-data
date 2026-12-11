@@ -1,0 +1,49 @@
+# Builds the offline timetable packs of SIMPL OS once a week and publishes
+# them as the files of the release "latest" (see README.md).
+name: Timetable packs
+
+on:
+  schedule:
+    - cron: "17 3 * * 2"  # Tuesdays 03:17 UTC: DELFI publishes its weekly feed on Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: write  # the release
+
+concurrency:
+  group: packs
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the packs
+        run: python -I transit_pack.py --regions transit_regions.json --out out
+
+      - name: Publish release "latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -f out/gtfs.zip
+          if ! gh release view latest > /dev/null 2>&1; then
+            gh release create latest --title "Timetable packs" --notes "Weekly offline timetables for SIMPL OS."
+          fi
+          # The packs first, the manifest last: a device reads the manifest, then
+          # fetches the packs it names and checks each one's sha256.
+          gh release upload latest out/*.trp --clobber
+          gh release upload latest out/manifest.json --clobber
+          # Packs of regions that are no longer in the list.
+          keep=" manifest.json $(cd out && echo *.trp) "
+          gh release view latest --json assets --jq '.assets[].name' | while read -r name; do
+            case "$keep" in *" $name "*) ;; *) gh release delete-asset latest "$name" --yes ;; esac
+          done
+          gh release edit latest --notes "Weekly offline timetables for SIMPL OS. Built $(date -u +%F). Data: DELFI e.V., CC BY 4.0."
